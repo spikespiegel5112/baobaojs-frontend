@@ -21,6 +21,7 @@ import { getUserInfoRequest, logoutRequest } from "@/api/auth";
 import { VerticalAlignTopOutlined } from "@ant-design/icons";
 
 import DraggableMenuButton from "./DraggableMenuButton.tsx";
+import ScrollContainer from "@/components/ScrollContainer";
 
 export interface PaginationType {
   page: number;
@@ -387,34 +388,37 @@ export default function BaobaoLayout() {
               </div>
             </div>
             <div className={"list " + (bgActive ? "active" : "")}>
-              <ul>
-                {(() => {
-                  const flattenRouteDictionary = utils.$flattenList(routeDictionary);
-                  {
-                    JSON.stringify(menuList);
-                  }
-                  return menuList.map((item) => {
-                    return (
-                      <li
-                        key={item.id}
-                        className={item.active ? "active" : '"'}
-                      >
-                        <Link
-                          to={
-                            flattenRouteDictionary.find((item2: RouteType) => item.id === item2.id)
-                              ?.path ?? "/"
-                          }
-                          state={{ myInfo: "hello world", userId: 123 }}
-                          key={item.title}
-                          onClick={() => handleNavigate(item)}
+              <ScrollContainer>
+                <ul>
+                  {(() => {
+                    const flattenRouteDictionary = utils.$flattenList(routeDictionary);
+                    {
+                      JSON.stringify(menuList);
+                    }
+                    return menuList.map((item) => {
+                      return (
+                        <li
+                          key={item.id}
+                          className={item.active ? "active" : '"'}
                         >
-                          {item.title}
-                        </Link>
-                      </li>
-                    );
-                  });
-                })()}
-              </ul>
+                          <Link
+                            to={
+                              flattenRouteDictionary.find(
+                                (item2: RouteType) => item.id === item2.id,
+                              )?.path ?? "/"
+                            }
+                            state={{ myInfo: "hello world", userId: 123 }}
+                            key={item.title}
+                            onClick={() => handleNavigate(item)}
+                          >
+                            {item.title}
+                          </Link>
+                        </li>
+                      );
+                    });
+                  })()}
+                </ul>
+              </ScrollContainer>
             </div>
           </div>
           <div className="footer">

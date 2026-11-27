@@ -2,6 +2,7 @@ https://archive.mirrorsedgearchive.org/
 
 # BAOBAOJS Frontend
 
+我的个人网站
 这是一个使用 Vite 构建的 React 单页应用。页面路由仍由 `react-router` 在浏览器端处理，但开发与生产构建均直接使用 Vite。
 
 ## Features
