@@ -29,9 +29,8 @@ const deviceWidth: Record<DeviceType, string> = {
   tablet: "1024px",
   pc: "100%",
 };
-
 export default function LeadersAndStructures() {
-  const url = "https://leadersandstructures.com";
+  const url = "https://baobaojs.com/easytrademarkchina";
   const [device, setDevice] = useState<DeviceType>("pc");
   const [iframeUrl, setIframeUrl] = useState<string>(url);
   const [loading, setLoading] = useState(false);
